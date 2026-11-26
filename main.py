@@ -32,6 +32,10 @@ TEXT = (
 
 
 def main() -> None:
+    # Fail loudly instead of writing an entry the gate would refuse:
+    # the text must be 1-1000 Unicode code points and not only whitespace.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise SystemExit("entry text fails the 1-1000 character gate")
     # Optional first argument overrides the output path (used only for
     # local testing); the graded run uses the default, /output/entry.txt.
     output_path = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
